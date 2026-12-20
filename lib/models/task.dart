@@ -24,7 +24,6 @@ class Task {
   );
 }
 
-/// Formats a [TimeOfDay] like "9:05 AM".
 String formatTime(TimeOfDay time) {
   final hour = time.hourOfPeriod == 0 ? 12 : time.hourOfPeriod;
   final minute = time.minute.toString().padLeft(2, '0');
