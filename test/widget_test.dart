@@ -1,30 +1,73 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:task_manager/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('Add, edit, complete, and delete a task', (tester) async {
+    await tester.pumpWidget(const TaskManagerApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    // Initial empty state.
+    expect(find.text('Today'), findsOneWidget);
+    expect(find.text('No tasks yet'), findsOneWidget);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+    // Add a task.
+    await tester.tap(find.text('Add task'));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Title'),
+      'Buy milk',
+    );
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Description (optional)'),
+      '2 cartons from the corner store',
+    );
     await tester.pump();
+    await tester.tap(find.widgetWithText(FilledButton, 'Add task'));
+    await tester.pumpAndSettle();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('Buy milk'), findsOneWidget);
+    expect(find.text('No tasks yet'), findsNothing);
+
+    // Open details and edit the task.
+    await tester.tap(find.text('Buy milk'));
+    await tester.pumpAndSettle();
+    expect(find.text('Task details'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Edit task'));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Title'),
+      'Buy oat milk',
+    );
+    await tester.pump();
+    await tester.tap(find.widgetWithText(FilledButton, 'Save changes'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Buy oat milk'), findsOneWidget);
+
+    // Mark as completed and verify in Completed tab.
+    await tester.tap(find.text('Mark as completed'));
+    await tester.pumpAndSettle();
+    expect(find.text('Completed'), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('No tasks yet'), findsOneWidget);
+
+    await tester.tap(find.text('Completed'));
+    await tester.pumpAndSettle();
+    expect(find.text('1 done'), findsOneWidget);
+    expect(find.text('Buy oat milk'), findsOneWidget);
+
+    // Delete the task with confirmation.
+    await tester.tap(find.byTooltip('Delete task'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Nothing completed yet'), findsOneWidget);
   });
 }
