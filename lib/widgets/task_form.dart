@@ -3,14 +3,12 @@ import 'package:material_ui/material_ui.dart';
 import '../models/task.dart';
 import 'app_messages.dart';
 
-/// Reusable form shared by the Add and Edit task screens.
-/// Pass [initialTask] to pre-fill the fields in edit mode.
 class TaskForm extends StatefulWidget {
   final Task? initialTask;
   final String submitLabel;
   final String successMessage;
   final void Function(String title, String description, TimeOfDay? time)
-      onSubmit;
+  onSubmit;
 
   const TaskForm({
     super.key,
@@ -36,8 +34,9 @@ class _TaskFormState extends State<TaskForm> {
     final task = widget.initialTask;
     _time = task?.time;
     _titleController = TextEditingController(text: task?.title ?? '');
-    _descriptionController =
-        TextEditingController(text: task?.description ?? '');
+    _descriptionController = TextEditingController(
+      text: task?.description ?? '',
+    );
   }
 
   @override

@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app_theme.dart';
 
-/// Asks before deleting a task. Returns `true` if the user confirms.
 Future<bool> confirmDelete(BuildContext context, String taskTitle) async {
   final result = await showDialog<bool>(
     context: context,

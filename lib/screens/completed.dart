@@ -4,7 +4,6 @@ import '../task_scope.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/task_timeline.dart';
 
-/// Tab 2: tasks marked as complete.
 class CompletedScreen extends StatelessWidget {
   const CompletedScreen({super.key});
 

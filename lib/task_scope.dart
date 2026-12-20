@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import 'models/task.dart';
 
-/// Holds the task list and all actions that modify it.
 class TaskController extends ChangeNotifier {
   final List<Task> _tasks = [];
   int _nextId = 1;

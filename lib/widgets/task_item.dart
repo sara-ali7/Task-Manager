@@ -3,8 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import '../app_theme.dart';
 import '../models/task.dart';
 
-/// One task in the timeline: dot + line on the left and a card on the right.
-/// Swipe left to delete (with confirmation).
 class TaskItem extends StatelessWidget {
   final Task task;
   final bool highlight;
@@ -104,8 +102,9 @@ class TaskItem extends StatelessWidget {
 
   Widget _card() {
     final time = task.time;
-    final subColor =
-        highlight ? AppColors.ink.withValues(alpha: 0.65) : AppColors.grey;
+    final subColor = highlight
+        ? AppColors.ink.withValues(alpha: 0.65)
+        : AppColors.grey;
 
     return Material(
       color: highlight ? AppColors.yellow : Colors.transparent,
@@ -130,8 +129,9 @@ class TaskItem extends StatelessWidget {
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
                           color: task.isDone ? AppColors.grey : AppColors.ink,
-                          decoration:
-                              task.isDone ? TextDecoration.lineThrough : null,
+                          decoration: task.isDone
+                              ? TextDecoration.lineThrough
+                              : null,
                         ),
                       ),
                     ),

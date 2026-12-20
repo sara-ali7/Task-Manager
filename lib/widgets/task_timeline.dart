@@ -6,7 +6,6 @@ import '../task_scope.dart';
 import 'app_messages.dart';
 import 'task_item.dart';
 
-/// A scrollable timeline of [TaskItem]s shared by the Tasks and Completed tabs.
 class TaskTimeline extends StatelessWidget {
   final List<Task> tasks;
   final bool highlightFirst;

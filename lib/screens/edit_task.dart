@@ -4,7 +4,6 @@ import '../task_scope.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/task_form.dart';
 
-/// Edit screen for the task matching [taskId], reusing [TaskForm].
 class EditTaskScreen extends StatelessWidget {
   final String taskId;
 

@@ -6,14 +6,23 @@ import '../widgets/empty_state.dart';
 import '../widgets/task_timeline.dart';
 import 'add_task.dart';
 
-/// Tab 1: today's pending tasks.
 class TaskListScreen extends StatelessWidget {
   const TaskListScreen({super.key});
 
   String _todayText() {
     const months = [
-      'January', 'February', 'March', 'April', 'May', 'June',
-      'July', 'August', 'September', 'October', 'November', 'December',
+      'January',
+      'February',
+      'March',
+      'April',
+      'May',
+      'June',
+      'July',
+      'August',
+      'September',
+      'October',
+      'November',
+      'December',
     ];
     final now = DateTime.now();
     return '${months[now.month - 1]} ${now.day}, ${now.year}';
@@ -81,7 +90,6 @@ class TaskListScreen extends StatelessWidget {
   }
 }
 
-/// Mon-Sun row for the current week. Today is highlighted in yellow.
 class _WeekStrip extends StatelessWidget {
   const _WeekStrip();
 
@@ -96,7 +104,9 @@ class _WeekStrip extends StatelessWidget {
       children: List.generate(7, (i) {
         final day = monday.add(Duration(days: i));
         final isToday =
-            day.year == now.year && day.month == now.month && day.day == now.day;
+            day.year == now.year &&
+            day.month == now.month &&
+            day.day == now.day;
 
         return Expanded(
           child: Column(

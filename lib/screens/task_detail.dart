@@ -7,7 +7,6 @@ import '../widgets/app_messages.dart';
 import '../widgets/empty_state.dart';
 import 'edit_task.dart';
 
-/// Detail view for the task matching [taskId].
 class TaskDetailScreen extends StatelessWidget {
   final String taskId;
 
@@ -73,8 +72,9 @@ class TaskDetailScreen extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.w800,
-                      decoration:
-                          task.isDone ? TextDecoration.lineThrough : null,
+                      decoration: task.isDone
+                          ? TextDecoration.lineThrough
+                          : null,
                     ),
                   ),
                   const SizedBox(height: 12),
